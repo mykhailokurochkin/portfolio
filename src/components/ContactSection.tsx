@@ -35,33 +35,33 @@ export function ContactSection() {
     setErrorMsg("");
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${PROFILE.email}`, {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Accept: "application/json",
         },
         body: JSON.stringify({
           name: trimmedName,
           email: trimmedEmail,
           message: trimmedMessage,
-          _subject: `Portfolio inquiry from ${trimmedName}`,
-          _template: "table",
-          _captcha: "false",
+          honeypot,
         }),
       });
 
       if (!res.ok) {
-        throw new Error("Could not send message");
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(data.error || "Could not send message");
       }
 
       setStatus("sent");
       setName("");
       setEmail("");
       setMessage("");
-    } catch {
+    } catch (err) {
       setErrorMsg(
-        `Couldn't send via form right now. You can email me directly at ${PROFILE.email}.`
+        err instanceof Error && err.message !== "Could not send message"
+          ? err.message
+          : `Couldn't send via form right now. You can email me directly at ${PROFILE.email}.`
       );
       setStatus("error");
     }
