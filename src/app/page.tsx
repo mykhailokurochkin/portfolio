@@ -8,6 +8,7 @@ import {
   Terminal,
   WifiOff,
 } from "lucide-react";
+import { ContactSection } from "@/components/ContactSection";
 import { CopyEmailLink } from "@/components/CopyEmailLink";
 import { CursorGlow } from "@/components/CursorGlow";
 import { FloatingCard } from "@/components/FloatingCard";
@@ -656,6 +657,9 @@ export default function HomePage() {
             ))}
           </div>
         </section>
+
+        {/* CONTACT */}
+        <ContactSection />
 
         {/* FOOTER */}
         <footer className="mt-24 flex flex-col gap-3 border-t border-white/[0.08] pt-8 text-xs text-zinc-500 sm:flex-row sm:items-center sm:justify-between">
