@@ -224,7 +224,7 @@ export function ContactSection() {
                     </p>
                   )}
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div className="pt-1">
                     <button
                       type="submit"
                       disabled={status === "submitting"}
@@ -242,13 +242,6 @@ export function ContactSection() {
                         </>
                       )}
                     </button>
-
-                    <a
-                      href={`mailto:${PROFILE.email}`}
-                      className="text-xs text-zinc-500 transition hover:text-zinc-300"
-                    >
-                      or open mail app →
-                    </a>
                   </div>
                 </form>
               )}
